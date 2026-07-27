@@ -1,0 +1,75 @@
+# Per-tool path/network allowlists enforced by src/sandbox/{fs_guard,net_guard}.py.
+# See 设计框架.md §4 (tool table) and §7 (sandbox design).
+
+network_allowlist:
+  - api.sciverse.space
+  - mineru.net
+  - chat.intern-ai.org.cn
+  - internlm.intern-ai.org.cn
+  - www.packyapi.com        # gpt-image-2, image rendering only, see 设计框架.md §11.1
+  - export.arxiv.org
+  - api.crossref.org
+  - api.openalex.org
+
+filesystem:
+  workspace_root: "runs/{run_id}"
+  read_allow:
+    - "runs/{run_id}/**"
+    - "config/**"
+    - "skills/**"
+  write_allow:
+    - "runs/{run_id}/**"
+  deny_symlink_escape: true
+  max_write_bytes: 2000000
+  max_read_lines_per_call: 2000
+
+subprocess_allowlist:
+  - pdflatex
+  - bibtex
+  - xelatex
+
+tools:
+  search_literature:
+    network: [api.sciverse.space]
+    timeout_seconds: 15
+    retries: 2
+  read_paper_fulltext:
+    network: [api.sciverse.space]
+    timeout_seconds: 10
+    retries: 2
+  parse_pdf:
+    network: [mineru.net]
+    filesystem_write: ["runs/{run_id}/downloads/**"]
+    timeout_seconds: 15
+    poll_budget_seconds: 180
+  check_pdf_task:
+    network: [mineru.net]
+    timeout_seconds: 10
+    retries: 2
+  get_citation_network:
+    network: [api.sciverse.space]
+    timeout_seconds: 15
+    retries: 2
+  get_resource:
+    network: [api.sciverse.space]
+    filesystem_write: ["runs/{run_id}/figures/**"]
+    timeout_seconds: 20
+    max_bytes: 10000000
+  web_search_fallback:
+    network: [export.arxiv.org, api.crossref.org, api.openalex.org]
+    timeout_seconds: 15
+    retries: 2
+  compile_latex:
+    network: []
+    subprocess: [pdflatex, bibtex, xelatex]
+    timeout_seconds: 60
+  generate_research_figure:
+    network: [www.packyapi.com]
+    filesystem_write: ["runs/{run_id}/figures/**"]
+    timeout_seconds: 60
+    retries: 1
+  save_paper_card:
+    network: []
+    filesystem_write: ["runs/{run_id}/paper_cards/**"]
+    timeout_seconds: 5
+    retries: 0

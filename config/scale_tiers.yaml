@@ -1,0 +1,43 @@
+# Scale tiers for survey output size. Validated against systematic-literature-review's
+# Premium/Standard/Basic tiers (see 设计框架.md §14.1, §18). Default tier: comprehensive.
+
+comprehensive:
+  aliases: [premium]
+  target_references: [80, 150]
+  target_words: [10000, 15000]
+  target_pages_acm_manuscript: [10, 16]
+  target_sections: [7, 10]
+  refs_per_section: [8, 15]
+  tier_b_deep_dive_papers: [15, 25]   # full-text reads, see §18.1
+  subtopics: [5, 10]
+
+standard:
+  target_references: [50, 90]
+  target_words: [6000, 10000]
+  target_pages_acm_manuscript: [6, 10]
+  target_sections: [5, 8]
+  refs_per_section: [6, 12]
+  tier_b_deep_dive_papers: [10, 18]
+  subtopics: [4, 7]
+
+focused:
+  aliases: [basic]
+  target_references: [30, 60]
+  target_words: [3000, 6000]
+  target_pages_acm_manuscript: [4, 6]
+  target_sections: [4, 6]
+  refs_per_section: [5, 10]
+  tier_b_deep_dive_papers: [6, 12]
+  subtopics: [3, 5]
+
+# Scoring thresholds shared across tiers, see §18.2
+scoring:
+  scale: [1, 10]
+  subtopic_assignment_min_score: 5
+  tier_b_promotion_min_score: 8
+  final_score_weights:
+    ai_relevance: 0.5
+    recency: 0.2
+    citation: 0.15
+    fulltext_available: 0.15
+  citation_utilization_target: 0.85   # 1 - max acceptable "selected but never cited" ratio

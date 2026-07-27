@@ -1,0 +1,36 @@
+[project]
+name = "survey-harness"
+version = "0.1.0"
+description = "Agentic harness for citation-grounded academic survey generation on Intern-S2-Preview"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.40",
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "tenacity>=8.2",
+    "rapidfuzz>=3.9",
+    "networkx>=3.3",
+    "matplotlib>=3.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+# Every internal import in this repo is written as `from src.x import y` /
+# `from config.x import y` / `from scripts.x import y` (i.e. survey-harness/ itself is
+# the project root, not a "src-layout" package). find with the default where=["."]
+# picks up exactly those three as top-level packages; `include` excludes tests/ and
+# runs/ from ever being packaged.
+[tool.setuptools.packages.find]
+include = ["src*", "config*", "scripts*"]
+
+# Lets `pytest` (run from survey-harness/) resolve `from src.x import y` even before
+# `pip install -e .` has been run.
+[tool.pytest.ini_options]
+pythonpath = ["."]
